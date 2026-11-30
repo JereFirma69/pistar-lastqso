@@ -2,10 +2,10 @@
 # shellcheck source=/dev/null disable=SC2206,SC2034
 #
 # pistar-lastqso
-# Written by:   Dorian Jercic (9A3COX), dorian.jercic@gmail.com
+# Written by:   Dorian Jercic (9A5DJX), dorian.jercic@gmail.com
 # Copyright:	© 2026, Dorian Jercic
 # github:       https://github.com/JereFirma69/pistar-lastqso
-# QRZ page:     https://www.qrz.com/db/9A3COX
+# QRZ page:     https://www.qrz.com/db/9A5DJX
 
 ###########################################################
 # INITIALIZATION
@@ -2226,7 +2226,7 @@ fnVERSION()
   clear
   echo "${BOLD}${WHI}$(basename "${0}") v${VERSION}${SGR0}"
   cat <<'EOF'
-Copyright © 2026 Dorian Jercic, 9A3COX
+Copyright © 2026 Dorian Jercic, 9A5DJX
 
   This program is free software; you can redistribute it and/or modify
   it under the terms of the GNU General Public License as published
@@ -2252,7 +2252,7 @@ fnNO_LOGO()
 
   clear
   echo "${BOLD}${WHI}PISTAR-LASTQSO v${VERSION}${SGR0}"
-  echo "Copyright © 2026 Dorian Jercic - 9A3COX"
+  echo "Copyright © 2026 Dorian Jercic - 9A5DJX"
   echo "${DIM}https://github.com/JereFirma69/pistar-lastqso${SGR0}"
   echo
   return
@@ -2343,7 +2343,7 @@ EOF
   tput cup 15 29
   echo "${SGR0}${BOLD}${YEL}PISTAR-LASTQSO v${VERSION}${WHI}${SGR0}"
   tput cuf 21
-  echo "${SGR0}${BOLD}${BLU}Copyright © 2026  Dorian Jercic/9A3COX${WHI}${SGR0}"
+  echo "${SGR0}${BOLD}${BLU}Copyright © 2026  Dorian Jercic/9A5DJX${WHI}${SGR0}"
   tput cuf 17
   echo "${SGR0}${BOLD}${BLU}https://github.com/JereFirma69/pistar-lastqso${WHI}${SGR0}"
   echo -n "${SGR0}${WHI}${CUR_ON}"
@@ -4627,7 +4627,7 @@ fnM17_MAIN()
 
   #----------
   # Start of M17 RF voice traffic
-# M17, received RF voice transmission from 9A3COX to ALL
+# M17, received RF voice transmission from 9A5DJX to ALL
 # 1    2        3  4     5            6    7      8  9
   if [[ "${LOGREC_REMAINING_DATA}" =~ "received RF voice transmission from" ]]
   then
@@ -4651,7 +4651,7 @@ fnM17_MAIN()
 
   #----------
   # End of M17 RF traffic
-# M17, received RF end of transmission from 9A3COX to ALL, 0.0 seconds, BER: 0.0%
+# M17, received RF end of transmission from 9A5DJX to ALL, 0.0 seconds, BER: 0.0%
 # 1    2        3  4   5  6            7    8      9  10   11  12       13   14
   if [[ "${LOGREC_REMAINING_DATA}" =~ "received RF end of transmission" ]]
   then
@@ -4692,7 +4692,7 @@ fnM17_MAIN()
 
   #----------
   # Transmission lost
-# M17, transmission lost from 9A3COX to ALL, 0.1 seconds, BER: 6.2%
+# M17, transmission lost from 9A5DJX to ALL, 0.1 seconds, BER: 6.2%
 # 1    2            3    4    5      6  7    8   9        10   11
   if [[ "${LOGREC_REMAINING_DATA}" =~ "transmission lost from" ]]
   then
@@ -5035,10 +5035,10 @@ fnDSTAR_MAIN()
 
     SOURCE="NET"
 
-    # Take any entry like "9A3COX  / INFO"
+    # Take any entry like "9A5DJX  / INFO"
     SENDER="${LOGREC_REMAINING_DATA:37:13}"
-    # Remove all spaces ... "9A3COX/INFO"
-    # Examples such as "9A3COX  /     " become "9A3COX/"
+    # Remove all spaces ... "9A5DJX/INFO"
+    # Examples such as "9A5DJX  /     " become "9A5DJX/"
     SENDER="${SENDER// /}"
     # Preserve anything to the left of the slash
     FROM="${SENDER%/*}"
@@ -5075,10 +5075,10 @@ fnDSTAR_MAIN()
     SOURCE="RF"
 
     #----------
-    # Take any entry like "9A3COX  / INFO"
+    # Take any entry like "9A5DJX  / INFO"
     SENDER="${LOGREC_REMAINING_DATA:32:13}"
-    # Remove all spaces ... "9A3COX/INFO"
-    # Examples such as "9A3COX  /     " become "9A3COX/"
+    # Remove all spaces ... "9A5DJX/INFO"
+    # Examples such as "9A5DJX  /     " become "9A5DJX/"
     SENDER="${SENDER// /}"
     # Preserve anything to the left of the slash
     FROM="${SENDER%/*}"
@@ -5109,10 +5109,10 @@ fnDSTAR_MAIN()
   # End of DSTAR RF traffic
   if [[ "${LOGREC_REMAINING_DATA}" =~ "received RF end of transmission" ]]
   then
-    # Take any entry like "9A3COX  / INFO"
+    # Take any entry like "9A5DJX  / INFO"
     SENDER="${LOGREC_REMAINING_DATA:45:13}"
-    # Remove all spaces ... "9A3COX/INFO"
-    # Examples such as "9A3COX  /     " become "9A3COX/"
+    # Remove all spaces ... "9A5DJX/INFO"
+    # Examples such as "9A5DJX  /     " become "9A5DJX/"
     SENDER="${SENDER// /}"
     # Preserve anything to the left of the slash
     FROM="${SENDER%/*}"
@@ -5188,10 +5188,10 @@ fnDSTAR_MAIN()
   then
     echo -en "\r${CLR_EL}"
 
-    # Take any entry like "9A3COX  / INFO"
+    # Take any entry like "9A5DJX  / INFO"
     SENDER="${LOGREC_REMAINING_DATA:50:13}"
-    # Remove all spaces ... "9A3COX/INFO"
-    # Examples such as "9A3COX  /     " become "9A3COX/"
+    # Remove all spaces ... "9A5DJX/INFO"
+    # Examples such as "9A5DJX  /     " become "9A5DJX/"
     SENDER="${SENDER// /}"
     # Preserve anything to the left of the slash
     FROM="${SENDER%/*}"
